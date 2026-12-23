@@ -1,0 +1,129 @@
+/* Dört sayfanın ortak stili. Renkler, yazı tipleri ve fiş kenarı uygulamadaki "Raf etiketi" temasından
+   (NeyimVar deposu, ui/theme/Color.kt ve Type.kt). Sarı yalnızca zemin olur, üstünde siyah yazı durur. */
+:root{
+ --zemin:#F2F3F3;--yuzey:#FFF;--cizgi:#D5D7D8;
+ --murekkep:#111;--soluk:#55595C;--sari:#FFD200;
+ --baslik:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+ --govde:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:400 18px/1.6 var(--govde)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{background:var(--sari)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:var(--baslik);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+.kap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+
+/* Üst satır ve giriş */
+.ust,.giris{background:var(--sari)}
+.ust .kap{display:flex;align-items:center;min-height:80px}
+.marka{display:flex;align-items:center;gap:10px;font:700 26px/1 var(--baslik);text-decoration:none}
+.marka img{flex:none;width:48px;height:48px;max-width:none;margin-left:-12px}
+.ust nav{margin-left:auto;display:flex;gap:28px;font-size:17px;font-weight:600}
+.ust nav a{padding:10px 0;text-decoration:none}
+.ust a:hover{background:none}
+.ust nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.giris{overflow:hidden}
+.giris .kap{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px}
+.giris h1{font-size:clamp(104px,16.4vw,224px);line-height:.97;margin:0 0 30px -.03em}
+.giris .alt{font-size:21px;line-height:1.5;max-width:31em;margin-bottom:28px}
+.giris .not{font-size:17px;margin:16px 0 0}
+.giris .yazi{padding-bottom:64px}
+/* Uygulamadaki çizimlerde duran fiyat etiketi: sol ucu sivri, delikli */
+.rozet{display:inline-block;position:relative;padding:11px 20px 11px 40px;background:var(--murekkep);color:#FFF;font-weight:600;clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 50%)}
+.rozet::before{content:"";position:absolute;left:18px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--sari)}
+
+/* Telefon ekranı: durum çubuğu görüntüden kırpıldı, yerine kamera delikli boş bir üst kenar var.
+   Alt kenarı yok, altındaki çizgiye raftaki ürün gibi oturur. En boy oranları, görüntü iki satırın
+   arasından kesilsin diye seçildi. Görüntü değişirse onlar da ayarlanır. */
+.telefon{overflow:hidden;border:9px solid var(--murekkep);border-bottom:0;border-radius:42px 42px 0 0;background:var(--zemin)}
+.telefon::before{content:"";display:block;height:34px;background:radial-gradient(circle at 50% 56%,var(--murekkep) 5px,transparent 5.7px)}
+.telefon img{width:100%}
+.giris .telefon{align-self:end;aspect-ratio:420/708}
+
+/* Bölümler */
+.bolum{padding:88px 0}
+.bolum h2{font-size:44px;margin-bottom:18px}
+.ikiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 80px;padding-bottom:0;border-bottom:3px solid var(--murekkep)}
+.ikiz>div{display:flex;flex-direction:column}
+.ikiz .telefon{width:420px;max-width:100%;aspect-ratio:420/620;margin-top:auto}
+.ikiz .yazi{padding-bottom:44px}
+.yan{display:grid;grid-template-columns:minmax(0,1fr) 312px 312px;gap:0 36px;margin-bottom:88px;padding-bottom:0;border-bottom:3px solid var(--murekkep)}
+.yan .yazi{padding:0 28px 44px 0}
+.yan .raf{display:flex;align-items:flex-end}
+.yan .telefon{flex:0 1 400px;aspect-ratio:312/520}
+.satir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 64px;padding:48px 0;border-top:1px solid var(--cizgi)}
+.yan+.satir{padding-top:0;border-top:0}
+.satir h2{font-size:34px}
+.satir p{max-width:38em}
+.satir ul{list-style:none;margin:0;padding:0}
+.satir li{padding:14px 0;border-top:1px solid var(--cizgi)}
+.satir li:first-child{padding-top:4px;border-top:0}
+.satir:last-child{padding-bottom:88px}
+
+/* Uygulamadaki sipariş fişi: alt kenarı dişli beyaz kağıt */
+.fis{position:relative;margin-top:88px;padding:44px 48px;border:1px solid var(--cizgi);border-bottom:0;background:var(--yuzey)}
+.fis::after{content:"";position:absolute;left:-1px;right:-1px;top:100%;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9'%3E%3Cpath d='M0 0 9 8.3 18 0' fill='%23FFF' stroke='%23D5D7D8'/%3E%3C/svg%3E") 0 0/18px 9px round}
+
+/* Gizlilik ve alt bilgi */
+.koyu{background:var(--murekkep);color:#FFF;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.koyu .satir{padding:72px 0 64px;border-top:0}
+.koyu .satir h2{font-size:44px}
+.koyu .satir p{max-width:42em}
+.koyu a:hover{color:var(--murekkep)}
+.alt-bilgi{font-size:16px}
+.alt-bilgi .kap>div{display:flex;flex-wrap:wrap;gap:8px 28px;padding:24px 0 32px;color:#C6C9CB}
+.alt-bilgi span:first-child{margin-right:auto}
+.koyu+.alt-bilgi .kap>div{border-top:1px solid #3A3D40}
+
+/* Gizlilik politikası */
+.metin-sayfa{max-width:760px;margin:0;padding:64px 0 88px}
+.metin-sayfa h1{font-size:56px;margin-bottom:16px}
+.metin-sayfa h2{font-size:32px;margin:52px 0 12px}
+.metin-sayfa h3{font-size:24px;margin:32px 0 8px}
+.metin-sayfa ul,.metin-sayfa ol{padding-left:1.2em}
+.metin-sayfa li{margin-bottom:.4em}
+table{display:block;overflow-x:auto;width:100%;margin:16px 0 24px;border-collapse:collapse;font-size:16px;line-height:1.5}
+th,td{padding:10px 12px;border:1px solid var(--cizgi);text-align:left;vertical-align:top;background:var(--yuzey)}
+th{background:#E4E6E6;font-weight:600}
+
+@media (max-width:1100px){
+ .giris .kap{grid-template-columns:minmax(0,1fr) 340px;gap:40px}
+ .yan{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+ .yan .yazi{grid-column:1/-1}
+ .ikiz{column-gap:48px}
+}
+@media (max-width:860px){
+ .giris .kap,.ikiz,.yan,.satir{grid-template-columns:minmax(0,1fr)}
+ .giris h1{font-size:min(39.5vw,230px);margin:0 0 24px -.03em}
+ .giris .yazi{padding-bottom:0}
+ .giris .telefon{width:min(100%,360px);aspect-ratio:350/478;margin-inline:auto}
+ .bolum{padding:64px 0}
+ .bolum h2,.koyu .satir h2{font-size:38px}
+ .ikiz{gap:64px 0;padding-bottom:0;border-bottom:0}
+ .ikiz>div{border-bottom:3px solid var(--murekkep)}
+ .ikiz .telefon,.yan .telefon{margin-inline:auto}
+ .yan{margin-bottom:64px;padding-bottom:0;border-bottom:0}
+ .yan .yazi{padding-right:0}
+ .yan .raf{border-bottom:3px solid var(--murekkep)}
+ .yan .raf+.raf{margin-top:40px}
+ .fis{margin-top:64px;padding:32px 24px}
+ .satir{padding:40px 0}
+ .satir:last-child{padding-bottom:64px}
+ .fis.satir{padding:32px 24px}
+}
+@media (max-width:480px){
+ body{font-size:17px}
+ .ust .kap{min-height:68px}
+ .ust .gizle{display:none}
+ .ust nav{gap:20px;font-size:16px}
+ .giris .alt{font-size:19px}
+ .alt-bilgi span:first-child{flex-basis:100%}
+ .metin-sayfa{padding:44px 0 64px}
+ .metin-sayfa h1{font-size:44px}
+}
