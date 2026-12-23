@@ -25,8 +25,8 @@
 <article class="metin-sayfa"><h1>Gizlilik politikası</h1><p>Son güncelleme: 23 Aralık 2026</p>
 <p>Geliştirici: Abdullah Ak<br>
 İletişim: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
-<p>Neyim Kaldı, evdeki ürünlerin, son kullanma tarihlerinin ve alışveriş listesinin kaydını tuttuğunuz bir Android uygulamasıdır. Hesap açmanız gerekmez, kayıtlarınız geliştiriciye ulaşmaz. Tek istisna aile listesidir. Alışveriş listesini başka telefonlarla ortak kullanırsanız liste geliştiricinin sunucusuna gider, orada şifreli durur ve geliştirici ne yazdığını okuyamaz.</p>
-<p>Kayıtlarınız telefonunuzda saklanır. Ancak bazı özellikler çalışırken veri telefondan çıkar: fotoğrafla ekleme, sohbet, tarif, online siparişler, barkod, aile listesi ve kur bilgisi. Hangi verinin nerede tutulduğu ve nereye gönderildiği aşağıda tek tek açıklanmıştır.</p>
+<p>Neyim Kaldı, evdeki ürünlerin, son kullanma tarihlerinin ve alışveriş listesinin kaydını tuttuğunuz bir Android uygulamasıdır. Hesap açmanız gerekmez, kayıtlarınız geliştiriciye ulaşmaz. Bunun iki istisnası vardır. Alışveriş listesini başka telefonlarla ortak kullanırsanız liste geliştiricinin sunucusuna gider, orada şifreli durur ve geliştirici ne yazdığını okuyamaz. Uygulamadan şikayet gönderirseniz geliştirici, şikayet ettiğiniz yazıyı okuyabilir.</p>
+<p>Kayıtlarınız telefonunuzda saklanır. Ancak bazı özellikler çalışırken veri telefondan çıkar: fotoğrafla ekleme, sohbet, tarif, online siparişler, barkod, aile listesi, şikayet ve kur bilgisi. Hangi verinin nerede tutulduğu ve nereye gönderildiği aşağıda tek tek açıklanmıştır.</p>
 <h2>Telefonunuzda tutulanlar</h2>
 <table>
 <thead>
@@ -38,12 +38,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Ürünler, alımlar, SKT'ler, alışveriş listesi, haftalık yemek planı, deprem çantası, işlemler, fiyatlar, mağaza adları, odalar, online sipariş kayıtları</td>
+<td>Ürünler, alımlar, SKT'ler, alışveriş listesi, haftalık yemek planı, deprem çantası, hatırlatmalar ve geçmişleri (tarih, ödediğiniz tutar), kıyafetlerin yıkandığı günler, işlemler, fiyatlar, mağaza adları, odalar, online sipariş kayıtları</td>
 <td>Uygulamanın veritabanı</td>
 <td>SQLCipher ile şifreli. Parolası rastgele üretilir ve Android Keystore'daki bir anahtarla şifrelenip saklanır.</td>
 </tr>
 <tr>
-<td>Ürün, fatura ve garanti belgesi fotoğrafları</td>
+<td>Ürün, fatura ve garanti belgesi fotoğrafları, hatırlatmalara eklediğiniz belgeler</td>
 <td>Uygulamanın kendi klasörü, küçültülmüş JPEG</td>
 <td>Veritabanı gibi şifrelenmez. Android'in uygulama korumalı alanında durur, başka uygulamalar okuyamaz.</td>
 </tr>
@@ -88,7 +88,7 @@
 <p>Android'in otomatik yedeği bu uygulamada kapalı. Kayıtlarınız Google Drive yedeğine girmez, telefon değiştirirken aktarılmaz. Kayıtlarınızı taşımak için uygulamanın kendi yedeğini kullanabilirsiniz (aşağıda "Yedekler" bölümü).</p>
 <h2>Telefondan çıkanlar</h2>
 <h3>Google Gemini (yapay zeka)</h3>
-<p>Aşağıdaki özellikleri kullandığınızda istek Google'ın Gemini API'sine HTTPS ile gider. Sonuç telefona döner, geliştiriciye gelmez.</p>
+<p>Aşağıdaki özellikleri kullandığınızda istek Google'ın Gemini API'sine HTTPS ile gider. Sonuç telefona döner. Bir cevabı şikayet etmediğiniz sürece geliştiriciye gelmez.</p>
 <table>
 <thead>
 <tr>
@@ -158,6 +158,15 @@
 <li>Listeden ayrıldığınızda telefonunuzun sunucudaki kaydı silinir. Son telefon da ayrılırsa listenin tamamı silinir. Hiçbir telefon bağlanmadan 180 gün geçerse sunucu listeyi kendisi siler. Eskiyen kayıtlar ayda bir temizlendiği için bu süreler bir ay kadar uzayabilir.</li>
 <li>Silinenlerin şifreli hali Cloudflare'in geri yükleme kaydında 30 güne kadar kalabilir. Cloudflare listenin numarasını faturalama ve hata ayıklama için Avrupa Birliği dışındaki kayıtlarına da yazar.</li>
 </ul>
+<h3>Şikayetler</h3>
+<p>Aile listesinde yazan bir şeyi, listeyi kullanan birini ya da "Evde ne var?" sohbetinin bir cevabını uygulamadan şikayet edebilirsiniz. Şikayet, geliştiricinin sunucusundan geçip geliştiriciye e-postayla ulaşır. Siz göndermediğiniz sürece hiçbir veri gitmez.</p>
+<ul>
+<li>Listede yazan bir şeyi şikayet ettiğinizde o satırdaki ürün adı, miktar ve birim, seçtiğiniz neden ve notunuz gönderilir. Geliştirici listenin geri kalanını okuyamaz. E-postada listenin numarası, kaç telefonun bağlı olduğu ve listede kaç satır bulunduğu da yazar, çünkü kurallara uymayan liste bu numarayla kapatılır.</li>
+<li>Bir kişiyi şikayet ettiğinizde seçtiğiniz neden, notunuz ve listeyle ilgili aynı bilgiler gönderilir.</li>
+<li>Bir sohbet cevabını şikayet ettiğinizde sorduğunuz soru, cevap, seçtiğiniz neden ve notunuz gönderilir. Cevapta evdeki ürünlerinizin adı geçiyorsa geliştirici onları da görür.</li>
+<li>Her şikayette uygulamanın sürümü yazar. Adınız, telefonunuzun kimliği ve IP adresiniz e-postaya yazılmaz. Yanıt almak isterseniz e-posta adresinizi notunuza ekleyebilirsiniz.</li>
+<li>Sunucu şikayetleri saklamaz. IP adresinize yalnızca kısa sürede çok sayıda şikayet gönderilmesini engellemek için bakar. E-posta geliştiricinin posta kutusunda en çok 6 ay kalır, sonra silinir.</li>
+</ul>
 <h3>Ses tanıma</h3>
 <p>Mikrofon düğmesi Android'in ses girişini açar. Konuşmanızı metne telefonunuzdaki ses tanıma servisi çevirir (çoğu telefonda Google). Neyim Kaldı ses kaydetmez, mikrofon izni de istemez. Uygulamaya yalnızca çıkan metin gelir, o metin de yukarıdaki gibi Gemini'ye gider. Ses tanıma servisinin sesi nasıl işlediği o servisin koşullarına bağlıdır.</p>
 <h3>Barkod: Open Food Facts</h3>
@@ -203,11 +212,11 @@
 <tbody>
 <tr>
 <td>İnternet (INTERNET)</td>
-<td>Gemini, Open Food Facts, kur bilgisi, market resimleri, paylaştığınız tarif sayfası, aile listesi ve e-posta bağlantısı</td>
+<td>Gemini, Open Food Facts, kur bilgisi, market resimleri, paylaştığınız tarif sayfası, aile listesi, şikayet ve e-posta bağlantısı</td>
 </tr>
 <tr>
 <td>Bildirim (POST_NOTIFICATIONS)</td>
-<td>Azalan ürün, SKT, bütçe, garanti ve sipariş bildirimleri. Bildirimler telefonda oluşur.</td>
+<td>Azalan ürün, SKT, bütçe, garanti, hatırlatma ve sipariş bildirimleri. Bildirimler telefonda oluşur.</td>
 </tr>
 <tr>
 <td>Biyometrik (USE_BIOMETRIC)</td>
@@ -224,7 +233,7 @@
 <p>Uygulamada reklam, analiz ya da çökme raporu kütüphanesi yok, kullanım bilgisi toplanmaz. Yukarıda anlatılan ML Kit dışında hiçbir kütüphane kendi başına veri göndermez.</p>
 <h2>Yedekler</h2>
 <ul>
-<li>Rapor → Yedekleme → Yedek al ile bütün kayıtlarınızı (ürünler, alımlar, alışveriş listesi, işlemler, fiyatlar, odalar, online sipariş kayıtları ve ürün fotoğrafları) tek bir ZIP dosyasına kaydedebilirsiniz. Dosyanın nereye kaydedileceğini siz seçersiniz: İndirilenler, Google Drive, SD kart ya da başka bir yer.</li>
+<li>Rapor → Yedekleme → Yedek al ile bütün kayıtlarınızı (ürünler, alımlar, alışveriş listesi, işlemler, fiyatlar, odalar, hatırlatmalar, yıkama günleri, online sipariş kayıtları, fotoğraflar ve belgeler) tek bir ZIP dosyasına kaydedebilirsiniz. Dosyanın nereye kaydedileceğini siz seçersiniz: İndirilenler, Google Drive, SD kart ya da başka bir yer.</li>
 <li>Elle aldığınız yedeğe parola koyabilirsiniz. Parolalı yedek AES-256-GCM ile şifrelenir. Parolasız yedeği, dosyayı bulan herkes açabilir.</li>
 <li>Otomatik yedeği açarsanız seçtiğiniz klasöre her hafta bir yedek yazılır, son 4 tanesi saklanır. Otomatik yedeklerde parola yok.</li>
 <li>Seçtiğiniz klasör bir bulut klasörüyse yedek, kendi hesabınızla o servise gider.</li>
@@ -242,7 +251,8 @@
 <li>Online sipariş geçmişindeki kayıtlar uygulamada tek tek silinemiyor. Tekrar eden ya da sipariş olmayan içerik için tutulan izler 90 gün sonra kendiliğinden silinir.</li>
 <li>Uygulamayı kaldırırsanız ya da Android ayarlarında Neyim Kaldı → Depolama → Verileri temizle seçeneğine basarsanız veritabanı, fotoğraflar, ayarlar ve e-posta bilgileriniz telefondan silinir. Başka bir yere kaydettiğiniz yedekleri ayrıca silmeniz gerekir.</li>
 <li>Aile listesini kullanıyorsanız uygulamayı kaldırmadan önce Alışveriş → Aile listesi → Listeden ayrıl seçeneğine dokunun. Ayrılmadan kaldırırsanız ortak liste sunucuda kalır, telefonunuzun kaydı da 90 gün bağlanmayınca silinir.</li>
-<li>Gemini'ye, Open Food Facts'e ya da kur servisine giden veriyi geliştirici silemez, çünkü o veri geliştiriciye hiç gelmez. Bu veri, ilgili servisin koşullarına göre saklanır.</li>
+<li>Gönderdiğiniz şikayetler en geç 6 ay sonra geliştiricinin posta kutusundan silinir.</li>
+<li>Gemini'ye, Open Food Facts'e ya da kur servisine giden veriyi geliştirici silemez, çünkü o veri telefonunuzdan doğrudan bu servislere gider. Orada ilgili servisin koşullarına göre saklanır.</li>
 </ul>
 <h2>Çocuklar</h2>
 <p>Uygulama çocuklara yönelik değil.</p>

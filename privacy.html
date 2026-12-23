@@ -25,8 +25,8 @@
 <article class="metin-sayfa"><h1>Privacy policy</h1><p>Last updated: 23 December 2026</p>
 <p>Developer: Abdullah Ak<br>
 Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
-<p>Neyim Kaldı is an Android app for keeping track of the groceries and household items you have at home, their expiry dates and your shopping list. No account is required, and your records are not sent to the developer. The only exception is the family list. If you use the shopping list together with other phones, the list goes to the developer's server, where it is stored encrypted and the developer cannot read it.</p>
-<p>Your records stay on your phone. Some features, however, send data off the phone while they run: adding items by photo, the chat, recipes, online orders, barcodes, the family list and exchange rates. Below we list what is stored where and what is sent where.</p>
+<p>Neyim Kaldı is an Android app for keeping track of the groceries and household items you have at home, their expiry dates and your shopping list. No account is required, and your records are not sent to the developer. There are two exceptions. If you use the shopping list together with other phones, the list goes to the developer's server, where it is stored encrypted and the developer cannot read it. If you send a complaint from the app, the developer can read the text you report.</p>
+<p>Your records stay on your phone. Some features, however, send data off the phone while they run: adding items by photo, the chat, recipes, online orders, barcodes, the family list, complaints and exchange rates. Below we list what is stored where and what is sent where.</p>
 <p>This is a translation of the <a href="/gizlilik">Turkish policy</a>. If the two differ, the Turkish text applies.</p>
 <h2>Stored on your phone</h2>
 <table>
@@ -39,12 +39,12 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 </thead>
 <tbody>
 <tr>
-<td>Items, purchases, expiry dates, shopping list, weekly meal plan, earthquake kit, stock changes, prices, store names, rooms, online order records</td>
+<td>Items, purchases, expiry dates, shopping list, weekly meal plan, earthquake kit, reminders and their history (dates, amounts you paid), the days clothes were washed, stock changes, prices, store names, rooms, online order records</td>
 <td>The app's database</td>
 <td>Encrypted with SQLCipher. Its password is generated randomly and stored encrypted with a key in the Android Keystore.</td>
 </tr>
 <tr>
-<td>Photos of items, invoices and warranty documents</td>
+<td>Photos of items, invoices and warranty documents, and documents you add to reminders</td>
 <td>The app's own folder, as downsized JPEGs</td>
 <td>Not encrypted like the database. They live in Android's app-private storage, which other apps cannot read.</td>
 </tr>
@@ -89,7 +89,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <p>Android's automatic backup is turned off for this app. Your records are not included in Google Drive backups and are not transferred when you switch phones. The way to move your records is the app's own backup (see "Backups" below).</p>
 <h2>What leaves your phone</h2>
 <h3>Google Gemini (AI)</h3>
-<p>When you use the features below, the request goes to Google's Gemini API over HTTPS. The result comes back to the phone and never reaches the developer.</p>
+<p>When you use the features below, the request goes to Google's Gemini API over HTTPS. The result comes back to the phone. It does not reach the developer unless you report an answer.</p>
 <table>
 <thead>
 <tr>
@@ -159,6 +159,15 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <li>When you leave the list, your phone's record on the server is deleted. When the last phone leaves, the whole list is deleted. If no phone connects for 180 days, the server deletes the list itself. Old records are cleaned up once a month, so these periods can be up to a month longer.</li>
 <li>An encrypted copy of deleted data can remain in Cloudflare's recovery log for up to 30 days. Cloudflare also writes the list's number to its logs outside the European Union for billing and debugging.</li>
 </ul>
+<h3>Complaints</h3>
+<p>In the app you can report something written on the family list, a person using the list, or an answer in the "What do I have at home?" chat. The complaint passes through the developer's server and reaches the developer by e-mail. Nothing is sent unless you send it.</p>
+<ul>
+<li>When you report something written on the list, the item name, quantity and unit on that line, the reason you choose and your note are sent. The developer cannot read the rest of the list. The e-mail also states the list's number, how many phones are connected and how many lines the list has, because a list that breaks the rules is closed by this number.</li>
+<li>When you report a person, the reason you choose, your note and the same details about the list are sent.</li>
+<li>When you report a chat answer, your question, the answer, the reason you choose and your note are sent. If the answer names items you have at home, the developer sees those too.</li>
+<li>Every complaint includes the app version. Your name, your phone's identifier and your IP address are not written in the e-mail. If you want a reply, you can add your e-mail address to the note.</li>
+<li>The server does not store complaints. It uses your IP address only to keep many complaints from being sent in a short time. The e-mail stays in the developer's mailbox for up to 6 months and is then deleted.</li>
+</ul>
 <h3>Speech recognition</h3>
 <p>The microphone button opens Android's voice input. Your speech is turned into text by the speech recognition service on your phone (Google on most phones). Neyim Kaldı does not record audio and does not ask for the microphone permission. Only the resulting text reaches the app, and that text goes to Gemini as described above. How the speech recognition service handles your voice depends on that service's terms.</p>
 <h3>Barcodes: Open Food Facts</h3>
@@ -204,11 +213,11 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <tbody>
 <tr>
 <td>Internet (INTERNET)</td>
-<td>Gemini, Open Food Facts, exchange rates, grocery images, the recipe page you share, the family list and the e-mail connection</td>
+<td>Gemini, Open Food Facts, exchange rates, grocery images, the recipe page you share, the family list, complaints and the e-mail connection</td>
 </tr>
 <tr>
 <td>Notifications (POST_NOTIFICATIONS)</td>
-<td>Running low, expiry date, budget, warranty and order notifications. Notifications are created on the phone.</td>
+<td>Running low, expiry date, budget, warranty, reminder and order notifications. Notifications are created on the phone.</td>
 </tr>
 <tr>
 <td>Biometrics (USE_BIOMETRIC)</td>
@@ -225,7 +234,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <p>There are no ad, analytics or crash reporting libraries in the app. No usage information is collected. Apart from the ML Kit exception described above, no library sends data on its own.</p>
 <h2>Backups</h2>
 <ul>
-<li>With Report → Backup you save all your records (items, purchases, shopping list, stock changes, prices, rooms, online order records and item photos) to a single ZIP file. You choose where to save it (Downloads, Google Drive, SD card and so on).</li>
+<li>With Report → Backup you save all your records (items, purchases, shopping list, stock changes, prices, rooms, reminders, laundry days, online order records, photos and documents) to a single ZIP file. You choose where to save it (Downloads, Google Drive, SD card and so on).</li>
 <li>You can put a password on a manual backup. A password-protected backup is encrypted with AES-256-GCM. A backup without a password can be opened by anyone who finds the file.</li>
 <li>If you turn on automatic backup, a backup is written to the folder you chose every week and the last 4 are kept. Automatic backups have no password.</li>
 <li>If the folder you chose is a cloud folder, the backup goes to that service under your own account.</li>
@@ -243,7 +252,8 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <li>Records in the online order history cannot be deleted one by one in the app. Traces kept for repeated content or content that is not an order are deleted automatically after 90 days.</li>
 <li>If you uninstall the app, or choose Neyim Kaldı → Storage → Clear data in Android settings, the database, photos, settings and your e-mail details are deleted from the phone. You need to delete backups saved elsewhere yourself.</li>
 <li>If you use the family list, tap Shopping → Family list → Leave the list before you uninstall the app. If you uninstall without leaving, the shared list stays on the server and your phone's record is deleted after 90 days without a connection.</li>
-<li>The developer cannot delete data sent to Gemini, Open Food Facts or the exchange rate service, because it never reaches the developer. That data is kept according to the terms of the service concerned.</li>
+<li>Complaints you send are deleted from the developer's mailbox after 6 months at the latest.</li>
+<li>The developer cannot delete data sent to Gemini, Open Food Facts or the exchange rate service, because it goes directly from your phone to those services. It is kept there according to the terms of the service concerned.</li>
 </ul>
 <h2>Children</h2>
 <p>The app is not directed at children.</p>
