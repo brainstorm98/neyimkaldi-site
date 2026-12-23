@@ -78,11 +78,11 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 <nav><a class="gizle" href="/tr/#ozellikler">Özellikler</a><a href="/gizlilik">Gizlilik</a><a href="/privacy" hreflang="en">English</a></nav>
 </div></header>
 <main class="kap">
-<article class="metin-sayfa"><h1>Gizlilik politikası</h1><p>Son güncelleme: 8 Ekim 2026</p>
+<article class="metin-sayfa"><h1>Gizlilik politikası</h1><p>Son güncelleme: 23 Aralık 2026</p>
 <p>Geliştirici: Abdullah Ak
 İletişim: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
-<p>Neyim Kaldı, evdeki ürünlerin, son kullanma tarihlerinin ve alışveriş listesinin kaydını tuttuğunuz bir Android uygulamasıdır. Hesap açmanız gerekmez. Uygulamanın kendine ait bir sunucusu yoktur, kayıtlarınız geliştiriciye ulaşmaz.</p>
-<p>Kayıtlarınız telefonunuzda saklanır. Ancak bazı özellikler çalışırken veri telefondan çıkar: fotoğrafla ekleme, sohbet, tarif, online siparişler, barkod ve kur bilgisi. Hangi verinin nerede tutulduğu ve nereye gönderildiği aşağıda tek tek açıklanmıştır.</p>
+<p>Neyim Kaldı, evdeki ürünlerin, son kullanma tarihlerinin ve alışveriş listesinin kaydını tuttuğunuz bir Android uygulamasıdır. Hesap açmanız gerekmez, kayıtlarınız geliştiriciye ulaşmaz. Tek istisna aile listesidir. Alışveriş listesini başka telefonlarla ortak kullanırsanız liste geliştiricinin sunucusuna gider, orada şifreli durur ve geliştirici ne yazdığını okuyamaz.</p>
+<p>Kayıtlarınız telefonunuzda saklanır. Ancak bazı özellikler çalışırken veri telefondan çıkar: fotoğrafla ekleme, sohbet, tarif, online siparişler, barkod, aile listesi ve kur bilgisi. Hangi verinin nerede tutulduğu ve nereye gönderildiği aşağıda tek tek açıklanmıştır.</p>
 <h2>Telefonunuzda tutulanlar</h2>
 <table>
 <thead>
@@ -94,12 +94,12 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 </thead>
 <tbody>
 <tr>
-<td>Ürünler, alımlar, SKT'ler, alışveriş listesi, işlemler, fiyatlar, mağaza adları, odalar, online sipariş kayıtları</td>
+<td>Ürünler, alımlar, SKT'ler, alışveriş listesi, haftalık yemek planı, deprem çantası, işlemler, fiyatlar, mağaza adları, odalar, online sipariş kayıtları</td>
 <td>Uygulamanın veritabanı</td>
 <td>SQLCipher ile şifreli. Parolası rastgele üretilir ve Android Keystore'daki bir anahtarla şifrelenip saklanır.</td>
 </tr>
 <tr>
-<td>Ürün fotoğrafları</td>
+<td>Ürün, fatura ve garanti belgesi fotoğrafları</td>
 <td>Uygulamanın kendi klasörü, küçültülmüş JPEG</td>
 <td>Veritabanı gibi şifrelenmez. Android'in uygulama korumalı alanında durur, başka uygulamalar okuyamaz.</td>
 </tr>
@@ -127,6 +127,11 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 <td>E-posta uygulama şifreniz</td>
 <td>Uygulamanın ayar dosyası</td>
 <td>Android Keystore'daki ayrı bir anahtarla AES-256-GCM ile şifreli.</td>
+</tr>
+<tr>
+<td>Aile listesinin davet kodu</td>
+<td>Uygulamanın veritabanı</td>
+<td>SQLCipher ile şifreli. Listeden ayrıldığınızda silinir.</td>
 </tr>
 <tr>
 <td>Sohbet ve tarif sonuçları</td>
@@ -170,7 +175,7 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 </tr>
 <tr>
 <td>Tarif önerisi ve haftalık menü</td>
-<td>Evdeki yiyeceklerin adı ve miktarı (en çok 80)</td>
+<td>Evdeki yiyeceklerin adı ve miktarı (en çok 80), tarihi yaklaşan en çok 6 yiyeceğin kaç günü kaldığı</td>
 </tr>
 <tr>
 <td>"Evde ne var?" sohbeti</td>
@@ -195,10 +200,26 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 <p><strong>İstekle birlikte giden teknik bilgi.</strong> Her istekte uygulamanın paket adı ve imza sertifikasının parmak izi gider. API anahtarı yalnızca bu uygulamadan kullanılabilsin diye Google bunlara bakar. Hesap, reklam kimliği ya da cihaz kimliği gönderilmez. Google isteği telefonunuzun IP adresinden alır.</p>
 <p><strong>Google bu veriyle ne yapar.</strong> Gönderilen içerik Google'ın <a href="https://ai.google.dev/gemini-api/terms">Gemini API koşullarına</a> ve <a href="https://policies.google.com/privacy">gizlilik politikasına</a> tabidir. Uygulama Gemini API'nin ücretsiz katmanını kullanıyor. Bu katmanda Google gönderilen içeriği ve yanıtları kendi ürünlerini geliştirmek için kullanabilir. Google'ın inceleme ekibindeki kişiler de bu içeriği okuyabilir.</p>
 <p>Yapay zeka isteklerine günlük bir sınır var: kendi istekleriniz için 10, online sipariş okuma için 20. Sayaç telefonda tutulur.</p>
+<h3>Aile listesi</h3>
+<p>Alışveriş listesini evdekilerle ortak kullanmak isterseniz liste bir sunucuya gönderilir, öteki telefonlar oradan alır. Sunucu geliştiriciye aittir, Cloudflare'in altyapısında çalışır ve listeleri Avrupa Birliği'nde saklar. Liste kurmadığınız ya da bir listeye katılmadığınız sürece oraya hiçbir veri gitmez.</p>
+<ul>
+<li>Yalnızca alışveriş listesi gönderilir: ürünün adı, miktarı, birimi, eklendiği zaman ve alınıp alınmadığı. Evdeki ürünleriniz, fiyatlar, SKT'ler ve fotoğraflar gönderilmez.</li>
+<li>Her satır telefonunuzda AES-256-GCM ile şifrelenir, anahtarı davet kodundan üretilir. Kod da anahtar da sunucuya gönderilmez. Listede ne yazdığını geliştirici de Cloudflare de okuyamaz.</li>
+<li>Sunucu listenin numarasını, listede kaç satır ve kaç telefon olduğunu, hangi telefonun hangi satırı ne zaman değiştirdiğini ve en son ne zaman bağlandığını görür. Telefonunuz, o liste için üretilmiş rastgele bir numarayla tanınır. Adınız, e-postanız ya da telefon numaranız sorulmaz.</li>
+<li>Cloudflare isteği telefonunuzun IP adresinden alır. Sunucu bu adresi listeyle birlikte kaydetmez, yalnızca kısa sürede çok sayıda liste açılmasını engellemek için kullanır.</li>
+<li>Uygulama açıkken telefon sunucuya bağlı kalır. Kapalıyken liste günde bir, ana ekranda widget varsa saatte bir eşitlenir. Sizin yaptığınız değişiklik beklemeden gönderilir.</li>
+<li>Davet kodunu bilen herkes listeyi görebilir ve değiştirebilir. Kodu hangi uygulamayla gönderirseniz (örneğin WhatsApp) mesaj orada da kalır.</li>
+<li>Listedeki telefonlardan birinde "Evde ne var?" sohbeti kullanılırsa alışveriş listesi, başkalarının yazdıklarıyla birlikte Gemini'ye gider.</li>
+<li>Sildiğiniz satırın içeriği sunucudan hemen silinir. Öteki telefonlar da silsin diye satırın numarası 90 gün saklanır.</li>
+<li>Listeden ayrıldığınızda telefonunuzun sunucudaki kaydı silinir. Son telefon da ayrılırsa listenin tamamı silinir. Hiçbir telefon bağlanmadan 180 gün geçerse sunucu listeyi kendisi siler. Eskiyen kayıtlar ayda bir temizlendiği için bu süreler bir ay kadar uzayabilir.</li>
+<li>Silinenlerin şifreli hali Cloudflare'in geri yükleme kaydında 30 güne kadar kalabilir. Cloudflare listenin numarasını faturalama ve hata ayıklama için Avrupa Birliği dışındaki kayıtlarına da yazar.</li>
+</ul>
 <h3>Ses tanıma</h3>
 <p>Mikrofon düğmesi Android'in ses girişini açar. Konuşmanızı metne telefonunuzdaki ses tanıma servisi çevirir (çoğu telefonda Google). Neyim Kaldı ses kaydetmez, mikrofon izni de istemez. Uygulamaya yalnızca çıkan metin gelir, o metin de yukarıdaki gibi Gemini'ye gider. Ses tanıma servisinin sesi nasıl işlediği o servisin koşullarına bağlıdır.</p>
 <h3>Barkod: Open Food Facts</h3>
-<p>Barkod fotoğraftan telefonda okunur (Google ML Kit, aşağıda). Sonra yalnızca barkod numarası <a href="https://world.openfoodfacts.org">Open Food Facts</a>'a gider, ürünün adı ve markası döner. İstekte uygulamanın adı da yazar. Başka bir bilgi gitmez.</p>
+<p>Barkod, Google Play hizmetlerinin tarayıcı ekranında ya da fotoğraftan telefonda okunur (Google ML Kit, aşağıda). Tarayıcıda kamerayı Google'ın ekranı açar, uygulama görüntüyü görmez, yalnızca kodu alır. İlaç kutusundaki karekod telefonda çözülür, hiçbir yere gönderilmez. Diğer ürünlerde yalnızca barkod numarası <a href="https://world.openfoodfacts.org">Open Food Facts</a>'a gider, ürünün adı ve markası döner. İstekte uygulamanın adı da yazar. Başka bir bilgi gitmez.</p>
+<h3>Tarif linki</h3>
+<p>Yemek sitesindeki bir tarifi Neyim Kaldı ile paylaşırsanız o sayfa HTTPS ile indirilir. Site telefonunuzun IP adresini ve isteğin Neyim Kaldı'dan geldiğini görür. Evdeki ürünleriniz siteye gitmez, karşılaştırma telefonda yapılır.</p>
 <h3>Kur bilgisi: frankfurter.dev</h3>
 <p>Ürün detayındaki fiyat grafiğini euro ya da dolar olarak görmek isterseniz, eksik günlerin kuru <a href="https://frankfurter.dev">frankfurter.dev</a>'den (Avrupa Merkez Bankası referans kurları) alınır. İstekte yalnızca tarih aralığı ve para birimi kodları gider. Alınan kurlar telefonda saklanır, sonra yalnızca eksik günler istenir.</p>
 <h3>Market resim sunucuları</h3>
@@ -213,15 +234,15 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 <li>Online siparişler ekranındaki "Kaldır" düğmesi adresinizi, sunucuyu ve şifreyi telefondan siler.</li>
 </ul>
 <h3>Google ML Kit</h3>
-<p>Barkodu ML Kit telefonda okur, fotoğraf bunun için telefondan çıkmaz. Google'ın açıklamasına göre ML Kit kütüphanesi kendi çalışmasıyla ilgili tanı ve kullanım bilgilerini (telefon modeli, Android sürümü, uygulama sürümü, API kullanımı ve performansı gibi) Google'a gönderebilir.</p>
+<p>Barkodu ML Kit telefonda okur, fotoğraf bunun için telefondan çıkmaz. Google'ın açıklamasına göre ML Kit kütüphanesi kendi çalışmasıyla ilgili tanı ve kullanım bilgilerini (telefon modeli, Android sürümü, uygulama sürümü, cihaz ya da kurulum kimliği, API kullanımı ve performansı gibi) Google'a gönderir. Güncel liste <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google'ın sayfasındadır</a>.</p>
 <h3>Paylaştıklarınız</h3>
-<p>Alışveriş listesini paylaştığınızda liste seçtiğiniz uygulamaya (örneğin WhatsApp) gider. Yedek dosyasının nereye kaydedileceğini de siz seçersiniz (aşağıda "Yedekler").</p>
+<p>Alışveriş listesini ya da eşya dökümünün PDF'ini paylaştığınızda seçtiğiniz uygulamaya (örneğin WhatsApp) gider. Aile listesinin davet mesajı da öyle, içinde davet kodu yazar. Yedek dosyasının nereye kaydedileceğini de siz seçersiniz (aşağıda "Yedekler").</p>
 <h2>Ekran okuma (erişilebilirlik servisi)</h2>
 <p>Ekran okuma, online siparişleri uygulamaya almanın yollarından biri ve başta kapalıdır. Açmadan önce uygulama neyi okuyacağını ve okuduğunun nereye gideceğini anlatan bir açıklama gösterir. Servisi doğrudan Android ayarlarından açsanız bile bu açıklamayı uygulamada kabul etmeden hiçbir ekranı okumaz.</p>
 <ul>
-<li>Android servise yalnızca şu uygulamalardan gelen olayları iletir: Getir (com.getir), Migros (com.inomera.sm), Trendyol Go (com.trendyol.go) ve Trendyol (trendyol.com). Bu liste uygulamanın içinde sabit (res/xml/siparis_ekran_servisi.xml).</li>
-<li>Bu uygulamalardan biri açıkken ekrandaki metni okur. Metin yalnızca bellekte tutulur.</li>
-<li>Metin bir sipariş ayrıntısına benzemiyorsa hiçbir yere gitmez, ekrandan çıkınca atılır. Benziyorsa kişisel bilgiler yukarıda anlatıldığı gibi gizlenir, kalanı Gemini'ye gider. Saatte en çok 8 istek gönderilir.</li>
+<li>Android servise yalnızca şu uygulamalardan gelen olayları iletir: Migros (com.inomera.sm), Trendyol Go (com.trendyol.go) ve Trendyol (trendyol.com). Bu liste uygulamanın içinde sabit (res/xml/siparis_ekran_servisi.xml).</li>
+<li>Bu uygulamalardan biri açıkken ekrandaki metni okur. Metin yalnızca bellekte tutulur. Ekran bir sipariş ayrıntısına benziyorsa üstte "Neyim Kaldı'ya ekle" düğmesi gösterilir.</li>
+<li>Metin bir sipariş ayrıntısına benzemiyorsa hiçbir yere gitmez, ekrandan çıkınca atılır. Düğmeye dokunursanız kişisel bilgiler yukarıda anlatıldığı gibi gizlenir, kalanı Gemini'ye gider. Dokunmazsanız hiçbir şey gönderilmez. Saatte en çok 8 istek gönderilir.</li>
 <li>Android 11 ve sonrasında ürün resimlerini almak için ekran görüntüsü alır. Ürün resimleri telefonda kırpılıp en çok 400 piksel olarak geçici bir klasöre kaydedilir. Ekran görüntüsünün kendisi kaydedilmez, bir yere de gönderilmez.</li>
 <li>Ekrana dokunmaz, tıklamaz, yazı yazmaz, başka uygulamaların ayarlarını değiştirmez.</li>
 <li>Uygulamanın günlük kayıtlarına (log) ekran metni yazılmaz, yalnızca sonucun türü yazılır ("yeni sipariş, 12 ürün"). Yayın sürümünde bu satırlar koddan da çıkarılır.</li>
@@ -238,7 +259,7 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 <tbody>
 <tr>
 <td>İnternet (INTERNET)</td>
-<td>Gemini, Open Food Facts, kur bilgisi, market resimleri ve e-posta bağlantısı</td>
+<td>Gemini, Open Food Facts, kur bilgisi, market resimleri, paylaştığınız tarif sayfası, aile listesi ve e-posta bağlantısı</td>
 </tr>
 <tr>
 <td>Bildirim (POST_NOTIFICATIONS)</td>
@@ -263,7 +284,7 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 <li>Elle aldığınız yedeğe parola koyabilirsiniz. Parolalı yedek AES-256-GCM ile şifrelenir. Parolasız yedeği, dosyayı bulan herkes açabilir.</li>
 <li>Otomatik yedeği açarsanız seçtiğiniz klasöre her hafta bir yedek yazılır, son 4 tanesi saklanır. Otomatik yedeklerde parola yok.</li>
 <li>Seçtiğiniz klasör bir bulut klasörüyse yedek, kendi hesabınızla o servise gider.</li>
-<li>E-posta adresiniz ve uygulama şifreniz yedeğe girmez.</li>
+<li>E-posta adresiniz, uygulama şifreniz ve aile listesinin davet kodu yedeğe girmez. Yedeği yeni bir telefonda açarsanız listeye kodla yeniden katılmanız gerekir.</li>
 </ul>
 <h2>Güvenlik</h2>
 <ul>
@@ -276,6 +297,7 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 <li>Telefondaki kayıtlar siz silene kadar saklanır. Ürünleri, alımları ve odaları uygulamada tek tek silebilirsiniz.</li>
 <li>Online sipariş geçmişindeki kayıtlar uygulamada tek tek silinemiyor. Tekrar eden ya da sipariş olmayan içerik için tutulan izler 90 gün sonra kendiliğinden silinir.</li>
 <li>Uygulamayı kaldırırsanız ya da Android ayarlarında Neyim Kaldı → Depolama → Verileri temizle seçeneğine basarsanız veritabanı, fotoğraflar, ayarlar ve e-posta bilgileriniz telefondan silinir. Başka bir yere kaydettiğiniz yedekleri ayrıca silmeniz gerekir.</li>
+<li>Aile listesini kullanıyorsanız uygulamayı kaldırmadan önce Alışveriş → Aile listesi → Listeden ayrıl seçeneğine dokunun. Ayrılmadan kaldırırsanız ortak liste sunucuda kalır, telefonunuzun kaydı da 90 gün bağlanmayınca silinir.</li>
 <li>Gemini'ye, Open Food Facts'e ya da kur servisine giden veriyi geliştirici silemez, çünkü o veri geliştiriciye hiç gelmez. Bu veri, ilgili servisin koşullarına göre saklanır.</li>
 </ul>
 <h2>Çocuklar</h2>

@@ -78,11 +78,11 @@ th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-al
 <nav><a class="gizle" href="/#ozellikler">Features</a><a href="/privacy">Privacy</a><a href="/gizlilik" hreflang="tr">Türkçe</a></nav>
 </div></header>
 <main class="kap">
-<article class="metin-sayfa"><h1>Privacy policy</h1><p>Last updated: 7 October 2026</p>
+<article class="metin-sayfa"><h1>Privacy policy</h1><p>Last updated: 23 December 2026</p>
 <p>Developer: Abdullah Ak
 Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
-<p>Neyim Kaldı is an Android app for keeping track of the groceries and household items you have at home, their expiry dates and your shopping list. You don't need an account. The app has no server of its own, and your records are never sent to the developer.</p>
-<p>Your records stay on your phone. Some features, however, send data off the phone while they run: adding items by photo, the chat, recipes, online orders, barcodes and exchange rates. Below we list what is stored where and what is sent where.</p>
+<p>Neyim Kaldı is an Android app for keeping track of the groceries and household items you have at home, their expiry dates and your shopping list. No account is required, and your records are not sent to the developer. The only exception is the family list. If you use the shopping list together with other phones, the list goes to the developer's server, where it is stored encrypted and the developer cannot read it.</p>
+<p>Your records stay on your phone. Some features, however, send data off the phone while they run: adding items by photo, the chat, recipes, online orders, barcodes, the family list and exchange rates. Below we list what is stored where and what is sent where.</p>
 <p>This is a translation of the <a href="/gizlilik">Turkish policy</a>. If the two differ, the Turkish text applies.</p>
 <h2>Stored on your phone</h2>
 <table>
@@ -95,12 +95,12 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 </thead>
 <tbody>
 <tr>
-<td>Items, purchases, expiry dates, shopping list, stock changes, prices, store names, rooms, online order records</td>
+<td>Items, purchases, expiry dates, shopping list, weekly meal plan, earthquake kit, stock changes, prices, store names, rooms, online order records</td>
 <td>The app's database</td>
 <td>Encrypted with SQLCipher. Its password is generated randomly and stored encrypted with a key in the Android Keystore.</td>
 </tr>
 <tr>
-<td>Item photos</td>
+<td>Photos of items, invoices and warranty documents</td>
 <td>The app's own folder, as downsized JPEGs</td>
 <td>Not encrypted like the database. They live in Android's app-private storage, which other apps cannot read.</td>
 </tr>
@@ -128,6 +128,11 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <td>Your e-mail app password</td>
 <td>The app's settings file</td>
 <td>Encrypted with AES-256-GCM using a separate key in the Android Keystore.</td>
+</tr>
+<tr>
+<td>The invitation code of the family list</td>
+<td>The app's database</td>
+<td>Encrypted with SQLCipher. Deleted when you leave the list.</td>
 </tr>
 <tr>
 <td>Chat and recipe results</td>
@@ -171,7 +176,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 </tr>
 <tr>
 <td>Recipe suggestions and weekly menu</td>
-<td>Names and quantities of the food at home (up to 80)</td>
+<td>Names and quantities of the food at home (up to 80), and how many days are left for up to 6 items that are close to their expiry date</td>
 </tr>
 <tr>
 <td>"What do I have at home?" chat</td>
@@ -196,10 +201,26 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <p><strong>Technical information sent with each request.</strong> Each request includes the app's package name and the fingerprint of its signing certificate. Google checks these so that the API key can only be used from this app. No account, advertising ID or device ID is sent. Google receives the request from your phone's IP address.</p>
 <p><strong>What Google does with this data.</strong> The content sent is subject to Google's <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and <a href="https://policies.google.com/privacy">privacy policy</a>. The app uses the free tier of the Gemini API. On this tier Google may use the content and responses to improve its own products, and the content may be read by human reviewers.</p>
 <p>There is a daily limit on AI requests: 10 for your own requests and 20 for reading online orders. The counter is kept on the phone.</p>
+<h3>Family list</h3>
+<p>If you want to use the shopping list together with others in your household, the list is sent to a server and the other phones get it from there. The server belongs to the developer, runs on Cloudflare's infrastructure and stores the lists in the European Union. Nothing is sent there unless you create a list or join one.</p>
+<ul>
+<li>Only the shopping list is sent: the item's name, quantity and unit, when it was added and whether it has been bought. The items you have at home, prices, expiry dates and photos are not sent.</li>
+<li>Each line is encrypted on your phone with AES-256-GCM, using a key derived from the invitation code. Neither the code nor the key is sent to the server. The developer and Cloudflare cannot read what is on the list.</li>
+<li>The server sees the list's number, how many lines and phones it has, which phone changed which line and when, and when each phone last connected. Your phone is identified by a random number generated for that list. You are not asked for your name, e-mail address or phone number.</li>
+<li>Cloudflare receives the request from your phone's IP address. The server does not store this address with the list and uses it only to keep many lists from being created in a short time.</li>
+<li>While the app is open, the phone stays connected to the server. When it is closed, the list is synced once a day, or once an hour if the widget is on the home screen. Changes you make are sent right away.</li>
+<li>Anyone who knows the invitation code can see and change the list. The message with the code also stays in the app you send it with (for example WhatsApp).</li>
+<li>If the "What do I have at home?" chat is used on one of the phones, the shopping list goes to Gemini, including lines written by others.</li>
+<li>When you delete a line, its content is deleted from the server immediately. The line's number is kept for 90 days so that the other phones delete it too.</li>
+<li>When you leave the list, your phone's record on the server is deleted. When the last phone leaves, the whole list is deleted. If no phone connects for 180 days, the server deletes the list itself. Old records are cleaned up once a month, so these periods can be up to a month longer.</li>
+<li>An encrypted copy of deleted data can remain in Cloudflare's recovery log for up to 30 days. Cloudflare also writes the list's number to its logs outside the European Union for billing and debugging.</li>
+</ul>
 <h3>Speech recognition</h3>
 <p>The microphone button opens Android's voice input. Your speech is turned into text by the speech recognition service on your phone (Google on most phones). Neyim Kaldı does not record audio and does not ask for the microphone permission. Only the resulting text reaches the app, and that text goes to Gemini as described above. How the speech recognition service handles your voice depends on that service's terms.</p>
 <h3>Barcodes: Open Food Facts</h3>
-<p>The barcode is read from the photo on the phone (Google ML Kit, see below). Then only the barcode number is sent to <a href="https://world.openfoodfacts.org">Open Food Facts</a>, which returns the product's name and brand. The request also includes the app's name. Nothing else is sent.</p>
+<p>The barcode is read on the phone, either on the scanner screen of Google Play services or from a photo (Google ML Kit, see below). On the scanner screen the camera is opened by Google, and the app receives only the code, not the image. The 2D code on medicine boxes is decoded on the phone and is not sent anywhere. For other items only the barcode number is sent to <a href="https://world.openfoodfacts.org">Open Food Facts</a>, which returns the product's name and brand. The request also includes the app's name. Nothing else is sent.</p>
+<h3>Recipe links</h3>
+<p>If you share a recipe from a cooking website with Neyim Kaldı, that page is downloaded over HTTPS. The website sees your phone's IP address and that the request came from Neyim Kaldı. The items you have at home are not sent to the website, the comparison is done on the phone.</p>
 <h3>Exchange rates: frankfurter.dev</h3>
 <p>If you want to see the price chart on the item details in Euro or Dollar, the rates for missing days are fetched from <a href="https://frankfurter.dev">frankfurter.dev</a> (European Central Bank reference rates). The request contains only the date range and currency codes. Fetched rates are stored on the phone, after which only missing days are requested.</p>
 <h3>Grocery image servers</h3>
@@ -214,15 +235,15 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <li>The "Remove" button on the online orders screen deletes your address, server and password from the phone.</li>
 </ul>
 <h3>Google ML Kit</h3>
-<p>Barcode reading runs on the phone, and photos do not leave the phone because of ML Kit. According to Google, the ML Kit library may send diagnostic and usage information about its own operation (such as phone model, Android version, app version, API usage and performance) to Google.</p>
+<p>Barcode reading runs on the phone, and photos do not leave the phone because of ML Kit. According to Google, the ML Kit library sends diagnostic and usage information about its own operation (such as phone model, Android version, app version, a device or installation identifier, API usage and performance) to Google. The current list is on <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's page</a>.</p>
 <h3>What you share</h3>
-<p>When you share the shopping list, it goes to the app you pick (for example WhatsApp). Where you save a backup file is also your choice (see below).</p>
+<p>When you share the shopping list or the PDF of your household items, it goes to the app you pick (for example WhatsApp). The same is true of the invitation message for the family list, which contains the invitation code. Where you save a backup file is also your choice (see below).</p>
 <h2>Screen reading (accessibility service)</h2>
 <p>Screen reading is one way of bringing in online orders. It is off by default. Before you turn it on, the app shows a notice explaining what is read and where it goes. Even if the service is turned on directly from Android settings, it reads no screen until you accept this notice in the app.</p>
 <ul>
-<li>Android passes the service events only from these apps: Getir (com.getir), Migros (com.inomera.sm), Trendyol Go (com.trendyol.go) and Trendyol (trendyol.com). This list is fixed inside the app (res/xml/siparis_ekran_servisi.xml).</li>
-<li>While one of these apps is open, it reads the text on the screen. The text is kept only in memory.</li>
-<li>If the text does not look like an order detail, it goes nowhere and is dropped when you leave the screen. If it does, personal information is hidden as described above and the rest goes to Gemini. At most 8 requests are sent per hour.</li>
+<li>Android passes the service events only from these apps: Migros (com.inomera.sm), Trendyol Go (com.trendyol.go) and Trendyol (trendyol.com). This list is fixed inside the app (res/xml/siparis_ekran_servisi.xml).</li>
+<li>While one of these apps is open, it reads the text on the screen. The text is kept only in memory. If the screen looks like an order detail, an "Add to Neyim Kaldı" button is shown at the top.</li>
+<li>If the text does not look like an order detail, it goes nowhere and is dropped when you leave the screen. If you tap the button, personal information is hidden as described above and the rest goes to Gemini. If you do not tap it, nothing is sent. At most 8 requests are sent per hour.</li>
 <li>On Android 11 and later it takes a screenshot to get product images. The product images are cropped on the phone and saved to a temporary folder at up to 400 pixels. The screenshot itself is not saved and is not sent anywhere.</li>
 <li>It does not touch the screen, click, type or change other apps' settings.</li>
 <li>No screen text is written to the app's logs, only the type of result ("new order, 12 items"). In the release build these log lines are removed from the code as well.</li>
@@ -239,7 +260,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <tbody>
 <tr>
 <td>Internet (INTERNET)</td>
-<td>Gemini, Open Food Facts, exchange rates, grocery images and the e-mail connection</td>
+<td>Gemini, Open Food Facts, exchange rates, grocery images, the recipe page you share, the family list and the e-mail connection</td>
 </tr>
 <tr>
 <td>Notifications (POST_NOTIFICATIONS)</td>
@@ -264,7 +285,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <li>You can put a password on a manual backup. A password-protected backup is encrypted with AES-256-GCM. A backup without a password can be opened by anyone who finds the file.</li>
 <li>If you turn on automatic backup, a backup is written to the folder you chose every week and the last 4 are kept. Automatic backups have no password.</li>
 <li>If the folder you chose is a cloud folder, the backup goes to that service under your own account.</li>
-<li>Your e-mail address and app password are not included in backups.</li>
+<li>Your e-mail address, app password and the invitation code of the family list are not included in backups. If you restore a backup on a new phone, you need to join the list again with the code.</li>
 </ul>
 <h2>Security</h2>
 <ul>
@@ -277,6 +298,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <li>The records on your phone stay until you delete them. You can delete items, purchases and rooms one by one in the app.</li>
 <li>Records in the online order history cannot be deleted one by one in the app. Traces kept for repeated content or content that is not an order are deleted automatically after 90 days.</li>
 <li>If you uninstall the app, or choose Neyim Kaldı → Storage → Clear data in Android settings, the database, photos, settings and your e-mail details are deleted from the phone. You need to delete backups saved elsewhere yourself.</li>
+<li>If you use the family list, tap Shopping → Family list → Leave the list before you uninstall the app. If you uninstall without leaving, the shared list stays on the server and your phone's record is deleted after 90 days without a connection.</li>
 <li>The developer cannot delete data sent to Gemini, Open Food Facts or the exchange rate service, because it never reaches the developer. That data is kept according to the terms of the service concerned.</li>
 </ul>
 <h2>Children</h2>
