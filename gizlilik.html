@@ -93,7 +93,7 @@
 <p>Android'in otomatik yedeği bu uygulamada kapalı. Kayıtlarınız Google Drive yedeğine girmez, telefon değiştirirken aktarılmaz. Kayıtlarınızı taşımak için uygulamanın kendi yedeğini kullanabilirsiniz (aşağıda "Yedekler" bölümü).</p>
 <h2>Telefondan çıkanlar</h2>
 <h3>Google Gemini (yapay zeka)</h3>
-<p>Aşağıdaki özellikleri kullandığınızda istek Google'ın Gemini API'sine HTTPS ile gider. Sonuç telefona döner. Bir cevabı şikayet etmediğiniz sürece geliştiriciye gelmez.</p>
+<p>Aşağıdaki özellikleri kullandığınızda istek, Google'ın Firebase hizmeti üzerinden Gemini API'sine HTTPS ile gider. Sonuç telefona döner. Bir cevabı şikayet etmediğiniz sürece geliştiriciye gelmez.</p>
 <table>
 <thead>
 <tr>
@@ -135,19 +135,15 @@
 <td>Sipariş e-postasının metni, gönderenin adı ve alan adı, konu, tarih. e-Arşiv XML faturası varsa ürün satırları, satıcı adı, fatura ve sipariş numarası, tarih (alıcı bilgisi gitmez). XML fatura yoksa en çok iki PDF eki, olduğu gibi. Kayıtlı ürün adları.</td>
 </tr>
 <tr>
-<td>Online sipariş, ekran okuma yolu</td>
-<td>Market uygulamasındaki sipariş ekranının metni ve kayıtlı ürün adları. Ekran görüntüsü gitmez.</td>
-</tr>
-<tr>
 <td>Online sipariş, paylaş yolu</td>
 <td>Paylaştığınız ya da seçtiğiniz ekran görüntüleri (olduğu gibi), fatura PDF'i (olduğu gibi), metin ve kayıtlı ürün adları. Ekran görüntülerindeki ürün resimlerinin yerini bulmak için aynı görüntüler ikinci bir istekle yeniden gidebilir.</td>
 </tr>
 </tbody>
 </table>
 <p>Fotoğraflar gönderilmeden önce küçültülüp yeniden kaydedilir. Bu sırada konum gibi EXIF bilgileri dosyadan düşer.</p>
-<p><strong>Kişisel bilgilerin gizlenmesi.</strong> E-posta metni, ekran okuma metni ve paylaşılan metin Gemini'ye gitmeden önce telefonda taranır. E-posta adresleri, telefon numaraları, IBAN, kart numaraları, T.C. kimlik ve vergi numaraları, bağlantılar, "Sayın ..." ya da "Alıcı:" gibi ad satırları ve adres blokları çıkarılır. Bu tarama desenle yapılır, her biçimi yakalayamayabilir. Paylaştığınız ekran görüntülerinde ve PDF'lerde gizleme yapılmaz. Görüntüde ya da faturada adınız ve adresiniz görünüyorsa bunlar da gönderilir.</p>
-<p><strong>İstekle birlikte giden teknik bilgi.</strong> Her istekte uygulamanın paket adı ve imza sertifikasının parmak izi gider. API anahtarı yalnızca bu uygulamadan kullanılabilsin diye Google bunlara bakar. Hesap, reklam kimliği ya da cihaz kimliği gönderilmez. Google isteği telefonunuzun IP adresinden alır.</p>
-<p><strong>Google bu veriyle ne yapar.</strong> Gönderilen içerik Google'ın <a href="https://ai.google.dev/gemini-api/terms">Gemini API koşullarına</a> ve <a href="https://policies.google.com/privacy">gizlilik politikasına</a> tabidir. Uygulama Gemini API'nin ücretsiz katmanını kullanıyor. Bu katmanda Google gönderilen içeriği ve yanıtları kendi ürünlerini geliştirmek için kullanabilir. Google'ın inceleme ekibindeki kişiler de bu içeriği okuyabilir.</p>
+<p><strong>Kişisel bilgilerin gizlenmesi.</strong> E-posta metni ve paylaşılan metin Gemini'ye gitmeden önce telefonda taranır. E-posta adresleri, telefon numaraları, IBAN, kart numaraları, T.C. kimlik ve vergi numaraları, bağlantılar, "Sayın ..." ya da "Alıcı:" gibi ad satırları ve adres blokları çıkarılır. Bu tarama desenle yapılır, her biçimi yakalayamayabilir. Paylaştığınız ekran görüntülerinde ve PDF'lerde gizleme yapılmaz. Görüntüde ya da faturada adınız ve adresiniz görünüyorsa bunlar da gönderilir.</p>
+<p><strong>İstekle birlikte giden teknik bilgi.</strong> Her istekte uygulamanın paket adı, imza sertifikasının parmak izi ve Firebase kütüphanesinin sürümü gider. İsteğin Google Play'den yüklenen gerçek uygulamadan geldiğini Google'ın Firebase App Check ve Play Integrity hizmetleri doğrular. Bunun için Google'a telefonunuzun modeli, Android sürümü, güvenlik durumu ve uygulamayı Google Play hesabınızla yükleyip yüklemediğiniz bilgisi gider. Doğrulama yalnızca bir yapay zeka özelliğini kullandığınızda yapılır. Geliştirici kaç isteğin doğrulandığını görür, isteğin kimden geldiğini görmez. Reklam kimliği gönderilmez. Google isteği telefonunuzun IP adresinden alır.</p>
+<p><strong>Google bu veriyle ne yapar.</strong> Gönderilen içerik Google'ın <a href="https://ai.google.dev/gemini-api/terms">Gemini API koşullarına</a> ve <a href="https://policies.google.com/privacy">gizlilik politikasına</a> tabidir. Uygulama Gemini API'nin ücretsiz katmanını kullanıyor. Bu katmanda Google gönderilen içeriği ve yanıtları kendi ürünlerini geliştirmek için kullanabilir. Google'ın inceleme ekibindeki kişiler de bu içeriği okuyabilir. Başkasının okumasını istemediğiniz bir bilgiyi sohbete yazmayın.</p>
 <p>Yapay zeka isteklerine günlük bir sınır var: kendi istekleriniz için 10, online sipariş okuma için 20. Sayaç telefonda tutulur.</p>
 <h3>Aile listesi</h3>
 <p>Alışveriş listesini evdekilerle ortak kullanmak isterseniz liste bir sunucuya gönderilir, öteki telefonlar oradan alır. Sunucu geliştiriciye aittir, Cloudflare'in altyapısında çalışır ve listeleri Avrupa Birliği'nde saklar. Liste kurmadığınız ya da bir listeye katılmadığınız sürece oraya hiçbir veri gitmez.</p>
@@ -195,17 +191,6 @@
 <p>Barkodu ML Kit telefonda okur, fotoğraf bunun için telefondan çıkmaz. Google'ın açıklamasına göre ML Kit kütüphanesi kendi çalışmasıyla ilgili tanı ve kullanım bilgilerini (telefon modeli, Android sürümü, uygulama sürümü, cihaz ya da kurulum kimliği, API kullanımı ve performansı gibi) Google'a gönderir. Güncel liste <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google'ın sayfasındadır</a>.</p>
 <h3>Paylaştıklarınız</h3>
 <p>Alışveriş listesini ya da eşya dökümünün PDF'ini paylaştığınızda seçtiğiniz uygulamaya (örneğin WhatsApp) gider. Aile listesinin davet mesajı da öyle, içinde davet kodu yazar. Yedek dosyasının nereye kaydedileceğini de siz seçersiniz (aşağıda "Yedekler").</p>
-<h2>Ekran okuma (erişilebilirlik servisi)</h2>
-<p>Ekran okuma, online siparişleri uygulamaya almanın yollarından biri ve başta kapalıdır. Açmadan önce uygulama neyi okuyacağını ve okuduğunun nereye gideceğini anlatan bir açıklama gösterir. Servisi doğrudan Android ayarlarından açsanız bile bu açıklamayı uygulamada kabul etmeden hiçbir ekranı okumaz.</p>
-<ul>
-<li>Android servise yalnızca şu uygulamalardan gelen olayları iletir: Migros (com.inomera.sm), Trendyol Go (com.trendyol.go) ve Trendyol (trendyol.com). Bu liste uygulamanın içinde sabit (res/xml/siparis_ekran_servisi.xml).</li>
-<li>Bu uygulamalardan biri açıkken ekrandaki metni okur. Metin yalnızca bellekte tutulur. Ekran bir sipariş ayrıntısına benziyorsa üstte "Neyim Kaldı'ya ekle" düğmesi gösterilir.</li>
-<li>Metin bir sipariş ayrıntısına benzemiyorsa hiçbir yere gitmez, ekrandan çıkınca atılır. Düğmeye dokunursanız kişisel bilgiler yukarıda anlatıldığı gibi gizlenir, kalanı Gemini'ye gider. Dokunmazsanız hiçbir şey gönderilmez. Saatte en çok 8 istek gönderilir.</li>
-<li>Android 11 ve sonrasında ürün resimlerini almak için ekran görüntüsü alır. Ürün resimleri telefonda kırpılıp en çok 400 piksel olarak geçici bir klasöre kaydedilir. Ekran görüntüsünün kendisi kaydedilmez, bir yere de gönderilmez.</li>
-<li>Ekrana dokunmaz, tıklamaz, yazı yazmaz, başka uygulamaların ayarlarını değiştirmez.</li>
-<li>Uygulamanın günlük kayıtlarına (log) ekran metni yazılmaz, yalnızca sonucun türü yazılır ("yeni sipariş, 12 ürün"). Yayın sürümünde bu satırlar koddan da çıkarılır.</li>
-<li>Servisi istediğiniz zaman Ayarlar → Erişilebilirlik bölümünden kapatabilirsiniz.</li>
-</ul>
 <h2>İzinler</h2>
 <table>
 <thead>
@@ -226,10 +211,6 @@
 <tr>
 <td>Biyometrik (USE_BIOMETRIC)</td>
 <td>İsterseniz uygulama açılırken parmak izinizi ya da ekran kilidinizi sorar. Parmak izi ve yüz verisi uygulamaya gelmez, kontrolü Android yapar.</td>
-</tr>
-<tr>
-<td>Erişilebilirlik servisine bağlanma (BIND_ACCESSIBILITY_SERVICE)</td>
-<td>Yalnızca Android'in ekran okuma servisine bağlanabilmesi için. Servisi siz açarsınız.</td>
 </tr>
 </tbody>
 </table>
@@ -256,11 +237,11 @@
 <li>Online sipariş geçmişindeki kayıtlar uygulamada tek tek silinemiyor. Tekrar eden ya da sipariş olmayan içerik için tutulan izler 90 gün sonra kendiliğinden silinir.</li>
 <li>Uygulamayı kaldırırsanız ya da Android ayarlarında Neyim Kaldı → Depolama → Verileri temizle seçeneğine basarsanız veritabanı, fotoğraflar, ayarlar ve e-posta bilgileriniz telefondan silinir. Başka bir yere kaydettiğiniz yedekleri ayrıca silmeniz gerekir.</li>
 <li>Aile listesini kullanıyorsanız uygulamayı kaldırmadan önce Alışveriş → Aile listesi → Listeden ayrıl seçeneğine dokunun. Ayrılmadan kaldırırsanız ortak liste sunucuda kalır, telefonunuzun kaydı da 90 gün bağlanmayınca silinir.</li>
-<li>Gönderdiğiniz şikayetler en geç 6 ay sonra geliştiricinin posta kutusundan silinir.</li>
+<li>Gönderdiğiniz şikayetler en geç 6 ay sonra geliştiricinin posta kutusundan silinir. Daha önce silinmesini isterseniz <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a> adresine yazabilirsiniz.</li>
 <li>Gemini'ye, Open Food Facts'e ya da kur servisine giden veriyi geliştirici silemez, çünkü o veri telefonunuzdan doğrudan bu servislere gider. Orada ilgili servisin koşullarına göre saklanır.</li>
 </ul>
 <h2>Çocuklar</h2>
-<p>Uygulama çocuklara yönelik değil.</p>
+<p>Uygulama 18 yaş ve üzeri içindir, çocuklara yönelik değildir.</p>
 <h2>Değişiklikler</h2>
 <p>Bu politika değişirse güncel hali aynı adreste yayımlanır ve üstteki tarih güncellenir.</p>
 <h2>İletişim</h2>

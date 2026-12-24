@@ -94,7 +94,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <p>Android's automatic backup is turned off for this app. Your records are not included in Google Drive backups and are not transferred when you switch phones. The way to move your records is the app's own backup (see "Backups" below).</p>
 <h2>What leaves your phone</h2>
 <h3>Google Gemini (AI)</h3>
-<p>When you use the features below, the request goes to Google's Gemini API over HTTPS. The result comes back to the phone. It does not reach the developer unless you report an answer.</p>
+<p>When you use the features below, the request goes to the Gemini API over HTTPS through Google's Firebase service. The result comes back to the phone. It does not reach the developer unless you report an answer.</p>
 <table>
 <thead>
 <tr>
@@ -136,19 +136,15 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <td>The text of the order e-mail, the sender's name and domain, subject and date. If there is an e-Arşiv XML invoice: the item lines, seller name, invoice and order number and date (buyer details are not sent). If there is no XML invoice, up to two PDF attachments as they are. Saved item names.</td>
 </tr>
 <tr>
-<td>Online orders, screen reading route</td>
-<td>The text of the order screen in the grocery app and saved item names. No screenshot is sent.</td>
-</tr>
-<tr>
 <td>Online orders, share route</td>
 <td>The screenshots you share or select (as they are), the invoice PDF (as it is), text and saved item names. To locate the product images in the screenshots, the same images may be sent again in a second request.</td>
 </tr>
 </tbody>
 </table>
 <p>Photos are downsized and re-saved before they are sent. EXIF data such as location is dropped from the file in the process.</p>
-<p><strong>Hiding personal information.</strong> E-mail text, screen reading text and shared text are scanned on the phone before they go to Gemini. E-mail addresses, phone numbers, IBANs, card numbers, Turkish ID and tax numbers, links, name lines such as "Sayın ..." or "Alıcı:", and address blocks are removed. The scan uses patterns and may not catch every format. Nothing is hidden in the screenshots and PDFs you share. If your name and address appear in an image or invoice, they are sent too.</p>
-<p><strong>Technical information sent with each request.</strong> Each request includes the app's package name and the fingerprint of its signing certificate. Google checks these so that the API key can only be used from this app. No account, advertising ID or device ID is sent. Google receives the request from your phone's IP address.</p>
-<p><strong>What Google does with this data.</strong> The content sent is subject to Google's <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and <a href="https://policies.google.com/privacy">privacy policy</a>. The app uses the free tier of the Gemini API. On this tier Google may use the content and responses to improve its own products, and the content may be read by human reviewers.</p>
+<p><strong>Hiding personal information.</strong> E-mail text and shared text are scanned on the phone before they go to Gemini. E-mail addresses, phone numbers, IBANs, card numbers, Turkish ID and tax numbers, links, name lines such as "Sayın ..." or "Alıcı:", and address blocks are removed. The scan uses patterns and may not catch every format. Nothing is hidden in the screenshots and PDFs you share. If your name and address appear in an image or invoice, they are sent too.</p>
+<p><strong>Technical information sent with each request.</strong> Each request includes the app's package name, the fingerprint of its signing certificate and the version of the Firebase library. Google's Firebase App Check and Play Integrity services verify that the request comes from the genuine app installed from Google Play. For this check, Google receives your phone's model, Android version and security status, and whether the app was installed with your Google Play account. The check is made only when you use an AI feature. The developer can see how many requests were verified, but not who sent them. No advertising ID is sent. Google receives the request from your phone's IP address.</p>
+<p><strong>What Google does with this data.</strong> The content sent is subject to Google's <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and <a href="https://policies.google.com/privacy">privacy policy</a>. The app uses the free tier of the Gemini API. On this tier Google may use the content and responses to improve its own products, and the content may be read by human reviewers. Do not type anything into the chat that you do not want others to read.</p>
 <p>There is a daily limit on AI requests: 10 for your own requests and 20 for reading online orders. The counter is kept on the phone.</p>
 <h3>Family list</h3>
 <p>If you want to use the shopping list together with others in your household, the list is sent to a server and the other phones get it from there. The server belongs to the developer, runs on Cloudflare's infrastructure and stores the lists in the European Union. Nothing is sent there unless you create a list or join one.</p>
@@ -196,17 +192,6 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <p>Barcode reading runs on the phone, and photos do not leave the phone because of ML Kit. According to Google, the ML Kit library sends diagnostic and usage information about its own operation (such as phone model, Android version, app version, a device or installation identifier, API usage and performance) to Google. The current list is on <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's page</a>.</p>
 <h3>What you share</h3>
 <p>When you share the shopping list or the PDF of your household items, it goes to the app you pick (for example WhatsApp). The same is true of the invitation message for the family list, which contains the invitation code. Where you save a backup file is also your choice (see below).</p>
-<h2>Screen reading (accessibility service)</h2>
-<p>Screen reading is one way of bringing in online orders. It is off by default. Before you turn it on, the app shows a notice explaining what is read and where it goes. Even if the service is turned on directly from Android settings, it reads no screen until you accept this notice in the app.</p>
-<ul>
-<li>Android passes the service events only from these apps: Migros (com.inomera.sm), Trendyol Go (com.trendyol.go) and Trendyol (trendyol.com). This list is fixed inside the app (res/xml/siparis_ekran_servisi.xml).</li>
-<li>While one of these apps is open, it reads the text on the screen. The text is kept only in memory. If the screen looks like an order detail, an "Add to Neyim Kaldı" button is shown at the top.</li>
-<li>If the text does not look like an order detail, it goes nowhere and is dropped when you leave the screen. If you tap the button, personal information is hidden as described above and the rest goes to Gemini. If you do not tap it, nothing is sent. At most 8 requests are sent per hour.</li>
-<li>On Android 11 and later it takes a screenshot to get product images. The product images are cropped on the phone and saved to a temporary folder at up to 400 pixels. The screenshot itself is not saved and is not sent anywhere.</li>
-<li>It does not touch the screen, click, type or change other apps' settings.</li>
-<li>No screen text is written to the app's logs, only the type of result ("new order, 12 items"). In the release build these log lines are removed from the code as well.</li>
-<li>You can turn it off at any time in Settings → Accessibility.</li>
-</ul>
 <h2>Permissions</h2>
 <table>
 <thead>
@@ -227,10 +212,6 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <tr>
 <td>Biometrics (USE_BIOMETRIC)</td>
 <td>If you want, the app asks for your fingerprint or screen lock when it opens. Fingerprint and face data never reach the app, Android does the check.</td>
-</tr>
-<tr>
-<td>Binding to the accessibility service (BIND_ACCESSIBILITY_SERVICE)</td>
-<td>Only so that Android can bind to the screen reading service. You turn the service on yourself.</td>
 </tr>
 </tbody>
 </table>
@@ -257,11 +238,11 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <li>Records in the online order history cannot be deleted one by one in the app. Traces kept for repeated content or content that is not an order are deleted automatically after 90 days.</li>
 <li>If you uninstall the app, or choose Neyim Kaldı → Storage → Clear data in Android settings, the database, photos, settings and your e-mail details are deleted from the phone. You need to delete backups saved elsewhere yourself.</li>
 <li>If you use the family list, tap Shopping → Family list → Leave the list before you uninstall the app. If you uninstall without leaving, the shared list stays on the server and your phone's record is deleted after 90 days without a connection.</li>
-<li>Complaints you send are deleted from the developer's mailbox after 6 months at the latest.</li>
+<li>Complaints you send are deleted from the developer's mailbox after 6 months at the latest. To have one deleted sooner, write to <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a>.</li>
 <li>The developer cannot delete data sent to Gemini, Open Food Facts or the exchange rate service, because it goes directly from your phone to those services. It is kept there according to the terms of the service concerned.</li>
 </ul>
 <h2>Children</h2>
-<p>The app is not directed at children.</p>
+<p>The app is for people aged 18 and over and is not directed at children.</p>
 <h2>Changes</h2>
 <p>If this policy changes, the current version is published at the same address and the date at the top changes.</p>
 <h2>Contact</h2>
