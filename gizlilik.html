@@ -22,7 +22,7 @@
 <nav><a class="gizle" href="/tr/#ozellikler">Özellikler</a><a href="/gizlilik">Gizlilik</a><a href="/privacy" hreflang="en">English</a></nav>
 </div></header>
 <main class="kap">
-<article class="metin-sayfa"><h1>Gizlilik politikası</h1><p>Son güncelleme: 24 Aralık 2026</p>
+<article class="metin-sayfa"><h1>Gizlilik politikası</h1><p>Son güncelleme: 25 Aralık 2026</p>
 <p>Geliştirici: Abdullah Ak<br>
 İletişim: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <p>Neyim Kaldı, evdeki ürünlerin, son kullanma tarihlerinin ve alışveriş listesinin kaydını tuttuğunuz bir Android uygulamasıdır. Hesap açmanız gerekmez, kayıtlarınız geliştiriciye ulaşmaz. Bunun iki istisnası vardır. Alışveriş listesini başka telefonlarla ortak kullanırsanız liste geliştiricinin sunucusuna gider, orada şifreli durur ve geliştirici ne yazdığını okuyamaz. Uygulamadan şikayet gönderirseniz geliştirici, şikayet ettiğiniz yazıyı okuyabilir.</p>
@@ -43,12 +43,17 @@
 <td>SQLCipher ile şifreli. Parolası rastgele üretilir ve Android Keystore'daki bir anahtarla şifrelenip saklanır.</td>
 </tr>
 <tr>
-<td>Hatırlatmalar ve geçmişleri (tarih, ödediğiniz tutar), arabanızın kilometresi ve masrafları, ev işlerinin ve yıkamaların günleri, neyi kime ödünç verdiğiniz, hangi eşyanın hangi kutuda olduğu, evdekiler için yazdığınız adlar ve bedenler</td>
+<td>Hatırlatmalar, aylık ödemeler ve bunların geçmişi (tarih, ödediğiniz tutar), arabanızın kilometresi, yakıtı ve masrafları, ev işlerinin ve yıkamaların günleri, evinizin ölçüleri, tamirler, hangi eşyanın hangi kutuda olduğu, tarif defteriniz ve hazırlık listeleriniz</td>
 <td>Uygulamanın veritabanı</td>
 <td>SQLCipher ile şifreli. Gemini'ye ya da başka bir yere gönderilmez, yalnızca aldığınız yedekte bulunur.</td>
 </tr>
 <tr>
-<td>Ürün, fatura ve garanti belgesi fotoğrafları, hatırlatmalara eklediğiniz belgeler</td>
+<td>Başka kişiler için yazdıklarınız: ödünç verdiğiniz kişinin adı, ustanın adı ve telefonu, evdekilerin ve yakınlarınızın adı, bedeni, doğum günü ve onlara aldığınız hediyeler</td>
+<td>Uygulamanın veritabanı</td>
+<td>SQLCipher ile şifreli. Gemini'ye ya da başka bir yere gönderilmez, yalnızca aldığınız yedekte bulunur.</td>
+</tr>
+<tr>
+<td>Ürün, fatura ve garanti belgesi fotoğrafları, hatırlatmalara, ödemelere, ölçülere ve tamirlere eklediğiniz fotoğraf ve belgeler</td>
 <td>Uygulamanın kendi klasörü, küçültülmüş JPEG</td>
 <td>Veritabanı gibi şifrelenmez. Android'in uygulama korumalı alanında durur, başka uygulamalar okuyamaz.</td>
 </tr>
@@ -85,7 +90,7 @@
 <tr>
 <td>Sohbet ve tarif sonuçları</td>
 <td>Yalnızca uygulama açıkken bellekte</td>
-<td>Kaydedilmez, uygulama kapanınca gider.</td>
+<td>Kaydedilmez, uygulama kapanınca gider. Tarif defterine eklediğiniz tarifler kalır.</td>
 </tr>
 </tbody>
 </table>
@@ -112,7 +117,7 @@
 </tr>
 <tr>
 <td>Eşya fotoğrafı</td>
-<td>Oda, dolap ya da raf fotoğrafı, eşya kategorileri ve kayıtlı ürün adları</td>
+<td>Oda, dolap, raf ya da içi açık kutu fotoğrafı, eşya kategorileri ve kayıtlı eşya adları (en çok 150)</td>
 </tr>
 <tr>
 <td>SKT okuma</td>
@@ -206,7 +211,7 @@
 </tr>
 <tr>
 <td>Bildirim (POST_NOTIFICATIONS)</td>
-<td>Azalan ürün, SKT, bütçe, garanti, hatırlatma, ödünç ve sipariş bildirimleri. Bildirimler telefonda oluşur.</td>
+<td>Azalan ürün, SKT, bütçe, garanti, hatırlatma, ödeme, doğum günü, ödünç ve sipariş bildirimleri. Bildirimler telefonda oluşur.</td>
 </tr>
 <tr>
 <td>Biyometrik (USE_BIOMETRIC)</td>
@@ -219,7 +224,7 @@
 <p>Uygulamada reklam, analiz ya da çökme raporu kütüphanesi yok, kullanım bilgisi toplanmaz. Yukarıda anlatılan ML Kit dışında hiçbir kütüphane kendi başına veri göndermez.</p>
 <h2>Yedekler</h2>
 <ul>
-<li>Rapor → Yedekleme → Yedek al ile bütün kayıtlarınızı (ürünler, alımlar, alışveriş listesi, işlemler, fiyatlar, odalar, hatırlatmalar, araba masrafları, ev işlerinin günleri, ödünç kayıtları, kutular, bedenler, online sipariş kayıtları, fotoğraflar ve belgeler) tek bir ZIP dosyasına kaydedebilirsiniz. Dosyanın nereye kaydedileceğini siz seçersiniz: İndirilenler, Google Drive, SD kart ya da başka bir yer.</li>
+<li>Rapor → Yedekleme → Yedek al ile bütün kayıtlarınızı (ürünler, alımlar, alışveriş listesi, işlemler, fiyatlar, odalar, hatırlatmalar, ödemeler, araba masrafları, ev işlerinin günleri, ölçüler, tamirler, ödünç kayıtları, kutular, bedenler, doğum günleri, tarif defteri, hazırlık listeleri, online sipariş kayıtları, fotoğraflar ve belgeler) tek bir ZIP dosyasına kaydedebilirsiniz. Dosyanın nereye kaydedileceğini siz seçersiniz: İndirilenler, Google Drive, SD kart ya da başka bir yer.</li>
 <li>Elle aldığınız yedeğe parola koyabilirsiniz. Parolalı yedek AES-256-GCM ile şifrelenir. Parolasız yedeği, dosyayı bulan herkes açabilir.</li>
 <li>Otomatik yedeği açarsanız seçtiğiniz klasöre her hafta bir yedek yazılır, son 4 tanesi saklanır. Otomatik yedeklerde parola yok.</li>
 <li>Seçtiğiniz klasör bir bulut klasörüyse yedek, kendi hesabınızla o servise gider.</li>

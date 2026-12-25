@@ -22,7 +22,7 @@
 <nav><a class="gizle" href="/#ozellikler">Features</a><a href="/privacy">Privacy</a><a href="/gizlilik" hreflang="tr">Türkçe</a></nav>
 </div></header>
 <main class="kap">
-<article class="metin-sayfa"><h1>Privacy policy</h1><p>Last updated: 24 December 2026</p>
+<article class="metin-sayfa"><h1>Privacy policy</h1><p>Last updated: 25 December 2026</p>
 <p>Developer: Abdullah Ak<br>
 Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <p>Neyim Kaldı is an Android app for keeping track of the groceries and household items you have at home, their expiry dates and your shopping list. No account is required, and your records are not sent to the developer. There are two exceptions. If you use the shopping list together with other phones, the list goes to the developer's server, where it is stored encrypted and the developer cannot read it. If you send a complaint from the app, the developer can read the text you report.</p>
@@ -44,12 +44,17 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <td>Encrypted with SQLCipher. Its password is generated randomly and stored encrypted with a key in the Android Keystore.</td>
 </tr>
 <tr>
-<td>Reminders and their history (dates, amounts you paid), your car's mileage and expenses, the days of household chores and laundry, what you lent and to whom, which item is in which box, the names and clothing sizes you enter for people in your household</td>
+<td>Reminders, monthly payments and their history (dates, amounts you paid), your car's mileage, fuel and expenses, the days of household chores and laundry, the dimensions you note at home, repairs, which item is in which box, your recipe book and your packing lists</td>
 <td>The app's database</td>
 <td>Encrypted with SQLCipher. Not sent to Gemini or anywhere else, and included only in the backups you make.</td>
 </tr>
 <tr>
-<td>Photos of items, invoices and warranty documents, and documents you add to reminders</td>
+<td>What you enter about other people: the name of the person you lent something to, the name and phone number of a repair person, the names, clothing sizes and birthdays of people in your household and people close to you, and the gifts you bought for them</td>
+<td>The app's database</td>
+<td>Encrypted with SQLCipher. Not sent to Gemini or anywhere else, and included only in the backups you make.</td>
+</tr>
+<tr>
+<td>Photos of items, invoices and warranty documents, and photos and documents you add to reminders, payments, dimensions and repairs</td>
 <td>The app's own folder, as downsized JPEGs</td>
 <td>Not encrypted like the database. They live in Android's app-private storage, which other apps cannot read.</td>
 </tr>
@@ -86,7 +91,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <tr>
 <td>Chat and recipe results</td>
 <td>In memory, only while the app is open</td>
-<td>Not saved. They are gone when the app closes.</td>
+<td>Not saved. They are gone when the app closes. Recipes you add to the recipe book are kept.</td>
 </tr>
 </tbody>
 </table>
@@ -113,7 +118,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 </tr>
 <tr>
 <td>Household item photo</td>
-<td>The photo of a room, wardrobe or shelf, the household item categories and saved item names</td>
+<td>The photo of a room, wardrobe, shelf or open box, the household item categories and the names of saved household items (up to 150)</td>
 </tr>
 <tr>
 <td>Expiry date reading</td>
@@ -207,7 +212,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 </tr>
 <tr>
 <td>Notifications (POST_NOTIFICATIONS)</td>
-<td>Running low, expiry date, budget, warranty, reminder, lent item and order notifications. Notifications are created on the phone.</td>
+<td>Running low, expiry date, budget, warranty, reminder, payment, birthday, lent item and order notifications. Notifications are created on the phone.</td>
 </tr>
 <tr>
 <td>Biometrics (USE_BIOMETRIC)</td>
@@ -220,7 +225,7 @@ Contact: <a href="mailto:destek@neyimkaldi.com">destek@neyimkaldi.com</a></p>
 <p>There are no ad, analytics or crash reporting libraries in the app. No usage information is collected. Apart from the ML Kit exception described above, no library sends data on its own.</p>
 <h2>Backups</h2>
 <ul>
-<li>With Report → Backup you save all your records (items, purchases, shopping list, stock changes, prices, rooms, reminders, car expenses, household chore days, lent items, boxes, clothing sizes, online order records, photos and documents) to a single ZIP file. You choose where to save it (Downloads, Google Drive, SD card and so on).</li>
+<li>With Report → Backup you save all your records (items, purchases, shopping list, stock changes, prices, rooms, reminders, payments, car expenses, household chore days, dimensions, repairs, lent items, boxes, clothing sizes, birthdays, the recipe book, packing lists, online order records, photos and documents) to a single ZIP file. You choose where to save it (Downloads, Google Drive, SD card and so on).</li>
 <li>You can put a password on a manual backup. A password-protected backup is encrypted with AES-256-GCM. A backup without a password can be opened by anyone who finds the file.</li>
 <li>If you turn on automatic backup, a backup is written to the folder you chose every week and the last 4 are kept. Automatic backups have no password.</li>
 <li>If the folder you chose is a cloud folder, the backup goes to that service under your own account.</li>
